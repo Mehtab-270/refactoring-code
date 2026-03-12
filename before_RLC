@@ -1,0 +1,51 @@
+import sys
+import traceback
+
+def compute_stats(file):
+    total = 0
+    sum_vals = 0
+    min_val = 0
+    max_val = 0
+
+    try:
+        with open(file, 'r') as f:
+            # Read first line
+            line = f.readline()
+            if line == '':
+                # Mimic Java: trying to parse an empty line throws an exception
+                pass
+            first_line = int(line.strip())
+            min_val = first_line
+            max_val = first_line
+
+            # Process all lines (including the first one) exactly like the Java loop
+            while line:
+                num = int(line.strip())
+                total += 1
+                sum_vals += num
+
+                if min_val > num:
+                    min_val = num
+                if max_val < num:
+                    max_val = num
+
+                line = f.readline()   # read next line (becomes '' at EOF)
+
+            # Compute and print results
+            if total > 0:
+                average = round(sum_vals / total)
+            else:
+                average = 0   # never happens if file is non‑empty, but kept for safety
+
+            print("total =", total)
+            print("summation =", sum_vals)
+            print("average =", average)
+            print("Minimum =", min_val)
+            print("Maximum =", max_val)
+
+    except Exception:
+        # Print full exception traceback, just like Java's e.printStackTrace()
+        traceback.print_exc()
+
+if __name__ == "__main__":
+    compute_stats("random_nums.txt")
